@@ -1,13 +1,38 @@
+#:tombi schema.strict = false ## useful for using additional props of clippy
 [workspace]
 name = "lumenquest"
 resolver = "3"
 members = ["server"]
 
+# workspace packages configs for all members
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 authors = ["Anoop George <anoopgeorge418@gmail.com>"]
 description = "lumenquest book reading app."
+readme = "README.md"
+repository = "https://github.com/AnoopGeorge418/LumenQuest"
+license = "MIT"
+keywords = ["backend", "api", "project"]
+categories = ["server", "api"]
+publish = false
 
 [workspace.lints.clippy.all]
-level = "allow"
+level = "forbid"
+unused_dependencies = "deny"
+
+# limits debug information to workspace members
+# faster code generations - cargo build
+# faster link time
+# smaller disk usage of the target directory
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 1 # slightly better optimizations
+panic = "abort"
+
+[profile.dev.package."*"] 
+debug = false
+
+[profile.debugging]
+inherits = "dev"
+debug = true
