@@ -1,0 +1,40 @@
+default_job = "run"
+env.CARGO_TERM_COLOR = "always"
+
+# checks code without build
+[jobs.check-all]
+command = ["cargo", "check", "--all-targets"]
+need_stdout = false
+
+# run clippy linting
+[jobs.clippy-all]
+command = ["cargo", "clippy", "--all-targets"]
+need_stdout = false
+
+# run tests
+[jobs.test]
+command = ["cargo", "test"]
+need_stdout = true
+
+# documentations
+[jobs.doc-open]
+command = ["cargo", "doc", "--no-deps", "--open"]
+need_stdout = false
+on_success = "back"
+
+# start bacon and watch for code changes
+[jobs.run-long]
+command = ["cargo", "run"]
+need_stdout = true
+allow_warnings = true
+background = false
+on_change_strategy = "kill_then_restart"
+scroll_anchor = "auto"
+
+# shortcuts for jobs
+[keybindings]
+l = "job:clippy-all" # runs linting
+t = "job:test" # runs tests
+d = "job:doc-open" # opens documentation
+c = "job:check-all" # checks 
+r = "job:run-long" # default starts with long watch
