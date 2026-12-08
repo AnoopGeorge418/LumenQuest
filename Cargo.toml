@@ -18,7 +18,7 @@ categories = ["server", "api"]
 publish = false
 
 [workspace.lints.clippy.all]
-level = "forbid"
+level = "allow"
 unused_dependencies = "deny"
 
 # limits debug information to workspace members

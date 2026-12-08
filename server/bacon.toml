@@ -16,11 +16,16 @@ need_stdout = false
 command = ["cargo", "test"]
 need_stdout = true
 
+# format
+[jobs.format]
+command = ["cargo", "fmt"]
+need_stdout = false
+
 # documentations
 [jobs.doc-open]
 command = ["cargo", "doc", "--no-deps", "--open"]
 need_stdout = false
-on_success = "back"
+on_success = "job:replace-job-with:doc" # so no opening of new doc tab in browser for each changes
 
 # start bacon and watch for code changes
 [jobs.run-long]
@@ -38,3 +43,4 @@ t = "job:test" # runs tests
 d = "job:doc-open" # opens documentation
 c = "job:check-all" # checks 
 r = "job:run-long" # default starts with long watch
+f = "job:format"
