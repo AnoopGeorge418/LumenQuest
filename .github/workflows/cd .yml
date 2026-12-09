@@ -1,0 +1,12 @@
+# name: LumenQuest CD
+# run-name: ${{ github.actor }} is running CD 
+# 
+# on:
+#   workflow_run:
+#     workflows: ["LumenQuest CI"]
+#     types: [completed]
+#     branches: [main]
+# 
+# permissions:
+#   contents: read
+# 
