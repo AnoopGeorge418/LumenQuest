@@ -1,0 +1,100 @@
+# Responsible for checking codebase quality by running - build, lint, format and tests
+# Reports back if failed or passed
+
+# name of the Workflow -- appears in the actions tab
+name: LumenQuest CI
+
+# name of workflow run generated from CI workflow
+# appears in list of workflow runs in actions tabs
+run-name: ${{ github.actor }} is running CI 
+
+# triggers event 
+# trigger CI on both push and pull events
+# ignore docs directory on both events
+on: 
+  push:
+    branches:
+      - main 
+    paths-ignore:
+      - 'docs/**'
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+
+# permission - only to read the codebase 
+# incoming PR's 
+permissions:
+  contents: read
+
+# runs when pushed again to the same PR
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# env variables
+env:
+  CARGO_TERM_COLOR: always
+
+# jobs to perform on this workflow
+jobs:
+
+  # checks code style
+  format-code_styles:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable 
+        with:
+          components: rustfmt
+
+      - name: Check formatting
+        run:  cargo fmt --all -- --check
+  
+  # checks code quality checks
+  lints-code_quality:
+    name: Clippy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable 
+        with:
+          components: clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+      
+      - name: Run clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+  # running tests and then build it
+  tests_build:
+    name: Tests & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable 
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --all-targets --all-features
+      
+      - name: Test
+        run: cargo test --all-features
+  
