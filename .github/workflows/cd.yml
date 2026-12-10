@@ -1,0 +1,42 @@
+name: LumenQuest CD
+run-name: ${{ github.actor }} is running CD 
+
+on:
+  workflow_run:
+    workflows: ["LumenQuest CI"]
+    types: [completed]
+    branches: [main]
+
+# prevent CD from running if CI failed
+if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-backend:
+    name: Deploy Backend (server) to Render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: Trigger Render Deployment for Backend
+        working-directory: server
+        run: |
+          curl -sSf -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+
+  # deploy-frontend:
+  #   name: Deploy Frontend (web-ui) to Vercel
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 5
+  #   steps:
+  #     - name: Checkout Code
+  #       uses: actions/checkout@v4
+  #       
+  #     - name: Trigger Vercel Deployment for Web Frontend
+  #       working-directory: apps/web
+  #       run: |
+  #         curl -sSf -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+  # 

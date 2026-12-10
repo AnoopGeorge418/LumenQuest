@@ -2,7 +2,7 @@
 [workspace]
 name = "lumenquest"
 resolver = "3"
-members = ["server"]
+members = ["server", "apps/web"]
 
 # workspace packages configs for all members
 [workspace.package]
@@ -13,7 +13,7 @@ description = "lumenquest book reading app."
 readme = "README.md"
 repository = "https://github.com/AnoopGeorge418/LumenQuest"
 license = "MIT"
-keywords = ["backend", "api", "project"]
+keywords = ["backend", "api", "project", "fullstack", "frontend", "web", "mobile", "desktop", "android"]
 categories = ["server", "api"]
 publish = false
 
