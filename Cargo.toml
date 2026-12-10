@@ -2,7 +2,7 @@
 [workspace]
 name = "lumenquest"
 resolver = "3"
-members = ["server", "apps/web"]
+members = ["server", "apps/web", "apps/mobile", "apps/desktop"]
 
 # workspace packages configs for all members
 [workspace.package]
