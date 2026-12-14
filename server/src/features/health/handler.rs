@@ -7,7 +7,7 @@ pub async fn healthz(State(shared_settings): State<Arc<LumenQuestSettings>>) -> 
     let app_version = &shared_settings.app_info.app_version;
 
     format!(
-    "App: {} v{} 
+        "App: {} v{} 
     Status: Healthy!!",
         app_name, app_version
     )

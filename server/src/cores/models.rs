@@ -1,7 +1,7 @@
 #[derive(Clone)]
 pub struct AppMetaData {
     pub app_name: String,
-    // pub app_description: String,
+    pub _app_description: String,
     pub app_version: String,
 }
 
