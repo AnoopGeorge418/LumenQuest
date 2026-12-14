@@ -4321,7 +4321,7 @@ dependencies = [
  "log",
  "presser",
  "thiserror 2.0.21",
- "windows 0.61.3",
+ "windows 0.62.2",
 ]
 
 [[package]]
@@ -8607,8 +8607,10 @@ dependencies = [
  "bacon",
  "clippy",
  "dotenvy",
+ "hyper",
  "serde_json",
  "tokio",
+ "tower",
 ]
 
 [[package]]
