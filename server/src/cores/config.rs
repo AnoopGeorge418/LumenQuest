@@ -11,7 +11,7 @@ impl LumenQuestSettings {
     pub fn load_vars() -> Self {
         let app_data = AppMetaData {
             app_name: String::from("LumenQuest"),
-            // app_description: String::from("A book reading app"),
+            _app_description: String::from("A book reading app"),
             app_version: String::from("0.1.0"),
         };
 
@@ -49,6 +49,7 @@ impl LumenQuestSettings {
     /// return database url based on environment variant
     /// - if env=dev -> dev_db_url
     /// - if env=prod -> prod_db_url
+    #[allow(dead_code)]
     pub fn switch_db_on_active_env(&self) -> &str {
         match self.environment {
             EnvVariants::Dev => &self.database_info.dev_database_url,

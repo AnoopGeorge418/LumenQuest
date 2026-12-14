@@ -23,5 +23,3 @@ dotenvy = "0.15.7"
 workspace = true
 
 [dev-dependencies]
-bacon = "3.26.0"
-clippy = "0.0.302"
