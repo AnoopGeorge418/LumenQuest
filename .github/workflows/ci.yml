@@ -66,6 +66,12 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # for desktop app - GPUI
+      - name: Install System Dependencies (for GPUI / X11 / Wayland)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libx11-dev libxkbcommon-dev libwayland-dev
+
       - name: Install Rust Toolchain
         uses: dtolnay/rust-toolchain@stable 
         with:
@@ -75,7 +81,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
       
       - name: Run clippy
-        run: cargo clippy --all-targets --all-features -- -D warnings
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
   # running tests and then build it
   tests_build:
@@ -86,6 +92,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Install System Dependencies (for GPUI / X11 / Wayland)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libx11-dev libxkbcommon-dev libwayland-dev
+
       - name: Install Rust Toolchain
         uses: dtolnay/rust-toolchain@stable 
 
@@ -93,8 +104,8 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Build
-        run: cargo build --all-targets --all-features
+        run: cargo build --workspace --all-targets --all-features
       
       - name: Test
-        run: cargo test --all-features
+        run: cargo test --workspace --all-features
   
