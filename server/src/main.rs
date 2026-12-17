@@ -1,13 +1,16 @@
 // registering modules
 mod cores;
 mod features;
+mod infras;
 
 // importing files from registered modules
 use axum::Router;
 use cores::models::LumenQuestSettings;
 use dotenvy::dotenv;
 use features::health::route::health_route;
-use std::sync::Arc; // for sharing states safely
+use std::sync::Arc;
+
+// use crate::features::bible::route::bible_routes; // for sharing states safely
 
 #[tokio::main]
 async fn main() {
@@ -30,6 +33,7 @@ async fn main() {
     // axum app router instance with shared state
     let app = Router::new()
         .nest(&base_api, health_route())
+        // .nest(&base_api, bible_routes())
         .with_state(settings);
 
     // starting server with hyper

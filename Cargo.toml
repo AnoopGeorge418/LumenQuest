@@ -1,8 +1,7 @@
 #:tombi schema.strict = false ## useful for using additional props of clippy
 [workspace]
-name = "lumenquest"
 resolver = "3"
-members = ["server", "apps/web", "apps/mobile", "apps/desktop"]
+members = ["server"]
 
 # workspace packages configs for all members
 [workspace.package]
@@ -17,9 +16,8 @@ keywords = ["backend", "api", "project", "fullstack", "frontend", "web", "mobile
 categories = ["server", "api"]
 publish = false
 
-[workspace.lints.clippy.all]
-level = "allow"
-unused_dependencies = "deny"
+[workspace.lints.clippy]
+all = "warn"
 
 # limits debug information to workspace members
 # faster code generations - cargo build
