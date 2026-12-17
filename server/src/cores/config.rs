@@ -33,7 +33,7 @@ impl LumenQuestSettings {
 
         // load and parse environment string into EnvVariants enum
         let env_val = std::env::var("ENVIRONMENT").unwrap_or_else(|_| String::from("dev"));
-        let environment = match env_val.to_lowercase().as_str() {
+        let environment_val = match env_val.to_lowercase().as_str() {
             "prod" | "production" => EnvVariants::Prod,
             _ => EnvVariants::Dev, // default
         };
@@ -41,7 +41,7 @@ impl LumenQuestSettings {
         LumenQuestSettings {
             app_info: app_data,
             server_info: server_data,
-            environment: environment,
+            environment: environment_val,
             database_info: database_creds,
         }
     }
